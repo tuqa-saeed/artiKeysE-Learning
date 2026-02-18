@@ -1,0 +1,37 @@
+<div class="stats-container">
+  <h1>Welcome To Admin Portal </h1>
+
+  <div class="cards-grid">
+    <div class="card blue">
+      <div class="icon"><i class="fas fa-user-graduate"></i></div>
+      <div class="info">
+        <h3>Students</h3>
+        <p class="number">{{ stats.students_count }}</p>
+      </div>
+    </div>
+
+    <div class="card green" routerLink="/admin/majors">
+  <div class="icon"><i class="fas fa-university"></i></div>
+  <div class="info">
+    <h3>Majors</h3>
+    <p class="number">{{ stats.majors_count }}</p>
+  </div>
+</div>
+
+    <div class="card orange">
+      <div class="icon"><i class="fas fa-newspaper"></i></div>
+      <div class="info">
+        <h3>News Items</h3>
+        <p class="number">{{ stats.news_count }}</p>
+      </div>
+    </div>
+
+    <div class="card red">
+      <div class="icon"><i class="fas fa-briefcase"></i></div>
+      <div class="info">
+        <h3>Job Applications</h3>
+        <p class="number">{{ stats.submissions_count }}</p>
+      </div>
+    </div>
+  </div>
+</div>

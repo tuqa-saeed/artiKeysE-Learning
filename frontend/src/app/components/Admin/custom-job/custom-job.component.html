@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h2>Jobs Management</h2>
+    <button class="btn btn-primary" (click)="openAddModal()">Add New Job</button>
+  </div>
+
+  <app-generic-table
+  [columns]="columns"
+  [data]="jobs"
+  (edit)="openEditModal($event)"    (delete)="handleDelete($event)">  </app-generic-table>
+
+<app-generic-modal
+  *ngIf="isModalOpen"
+  [form]="jobForm"
+  (submitForm)="handleFormSubmit($event)" (closeModal)="isModalOpen = false">
+  
+  <form [formGroup]="jobForm">
+      <input formControlName="title" placeholder="Job Title" class="form-control mb-2">
+      
+  </form>
+  
+</app-generic-modal>
+</div>

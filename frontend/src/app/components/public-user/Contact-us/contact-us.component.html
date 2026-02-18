@@ -1,0 +1,122 @@
+<div class="main-wrapper" dir="rtl">
+  <section class="academy-banner">
+    <div class="banner-overlay">
+      <div class="banner-content">
+        <h1 class="banner-title">انضم الى فريق معلمينا</h1>
+        <p class="banner-description">
+          نحن منصة أكاديمية متخصصة نهدف إلى جعل التعلم متاحاً وسهلاً للجميع. نركز على جودة المحتوى وتنوعه ليغطي مختلف المجالات الأكاديمية والعملية.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-wrapper">
+    <div class="container-form-info">
+      
+      <div class="info-section">
+        <h2>معلومات التواصل</h2>
+        <ul class="info-list">
+          <li>
+            <span class="text">support.com</span>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+          </li>
+          <li>
+            <span class="text" dir="ltr">+962 xxx xxx xxx</span>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </div>
+          </li>
+          <li>
+            <span class="text">الأردن، عمان</span>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+            </div>
+          </li>
+        </ul>
+
+        <div class="wave-decoration">
+          <svg width="200" height="100" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.15;">
+            <path d="M10,50 Q50,10 100,50 T190,50" stroke="#4a6fa5" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="form-section" [formGroup]="careerForm">
+        
+        <div class="title-row">
+          <span class="required-star">* جميع الحقول مطلوبة</span>
+          <h2>نموذج الانضمام للفريق</h2>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>عدد سنوات الخبرة</label>
+            <div class="select-wrapper">
+              <select formControlName="experience_years">
+                <option value="">اختر الخبرة</option>
+                <option value="0">بدون خبرة</option>
+                <option value="1">1-3 سنوات</option>
+                <option value="5">أكثر من 5 سنوات</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>الوظيفة المطلوبة</label>
+            <div class="select-wrapper">
+              <select formControlName="job_id">
+                <option value="">اختر الوظيفة</option>
+                <option *ngFor="let job of jobs" [value]="job.id">
+                  {{ job.title }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>التخصص الأكاديمي</label>
+          <div class="select-wrapper">
+            <select formControlName="major_id">
+              <option value="">اختر التخصص</option>
+              <option *ngFor="let major of majors" [value]="major.id">{{ major.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" formControlName="full_name" placeholder="الاسم الثلاثي">
+        </div>
+
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="text" formControlName="phone" placeholder="07XXXXXXXX" dir="ltr">
+        </div>
+
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" formControlName="email" placeholder="email@example.com">
+        </div>
+
+        <div class="form-group">
+          <label>السيرة الذاتية (PDF)</label>
+          <div class="upload-area" (click)="fileBtn.click()">
+            <span class="upload-icon">📁</span>
+            <span class="file-name">{{ careerForm.get('cv_file')?.value?.name || 'اضغط لرفع السيرة الذاتية' }}</span>
+            <input #fileBtn type="file" (change)="onFileChange($event)" hidden accept=".pdf">
+          </div>
+        </div>
+
+        <div class="submit-container">
+          <button class="submit-btn" (click)="submit()" [disabled]="isLoading">
+            {{ isLoading ? 'جاري الإرسال...' : 'إرسال الطلب الآن' }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

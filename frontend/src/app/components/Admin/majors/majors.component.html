@@ -1,0 +1,18 @@
+<div class="page-header">
+  <h2>Majors Management</h2>
+  <button (click)="openCreate()">Add New Major</button>
+</div>
+
+<app-generic-table
+  [columns]="columns"
+  [data]="majorsData"
+  (edit)="onEdit($event)"
+  (delete)="onDelete($event)">
+</app-generic-table>
+
+<app-major-form-modal
+  [isOpen]="isModalOpen"
+  [major]="selectedMajor"
+  (save)="onSave($event)"
+  (close)="isModalOpen = false">
+</app-major-form-modal>

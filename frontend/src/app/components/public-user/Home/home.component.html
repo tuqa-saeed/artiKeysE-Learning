@@ -1,0 +1,158 @@
+
+
+
+<section class="news-section py-5 bg-light">
+  <section class="hero-section">
+  <div class="hero-card">
+    <div class="hero-content">
+      <h1 class="hero-title">تعلم، تقدم، سر نحو العلى</h1>
+      <p class="hero-subtitle">مع أفضل المعلمين والمدرسين المختصين بالمواد والمناهج</p>
+      <button class="btn-main-cta">إبدأ تجربتك المجانية الآن</button>
+      
+      <div class="hero-pagination">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    
+    <div class="hero-image-container">
+      <img src="assets/student.png" alt="Student" class="hero-img">
+      <div class="hero-shape"></div>
+    </div>
+  </div>
+</section>
+  <div class="container">
+    
+    <section class="levels-section py-5">
+  <div class="container text-center">
+    <div class="mb-5">
+      <h2 class="levels-main-title">المراحل الدراسية</h2>
+      <p class="levels-sub-title">مدخلك المثالي لإستكشاف عوالم المعرفة والتحصيل الأكاديمي</p>
+    </div>
+
+    <div class="levels-flex-container">
+      <div class="level-item" *ngFor="let level of academicLevels; let i = index">
+        <div class="level-card-custom">
+          <div class="image-box" [ngClass]="'pattern-bg-' + (i % 3)">
+            <img [src]="level.image_url" [alt]="level.name" class="student-img">
+            <div class="geometric-shape"></div>
+          </div>
+          
+          <div class="level-name-container">
+            <h5 class="level-title">{{ level.name }}</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <section class="new-testimonials-section">
+  <div class="custom-container">
+    
+    <div class="section-header">
+      <h2>شهادات ملهمة</h2>
+      <p>تجارب حقيقية وقصص ملهمة، تعرف على مسيرة طلابنا</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testi-card" *ngFor="let t of testimonials; let i = index">
+        <div class="quote-mark" [ngClass]="{'green-q': i%3==0, 'orange-q': i%3==1, 'blue-q': i%3==2}">”</div>
+        
+        <div class="testi-content">
+          {{ t.message }}
+        </div>
+
+        <div class="student-info">
+          <div class="student-text">
+            <div class="student-name">{{ t.name }}</div>
+            <div class="student-sub">{{ t.subject }}</div>
+            <div class="student-sub">الفصل الأول</div>
+          </div>
+          <div class="student-img-box">
+             <img [src]="t.image_url" [alt]="t.name">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+        <div class="dots-pagination">
+            <span class="arrow">←</span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="dot active"></span>
+        </div>
+        <button class="main-cta-btn">إبدأ تجربتك المجانية الآن</button>
+    </div>
+
+  </div>
+</section>
+    <section class="partners-section py-5 bg-white">
+  <div class="container text-center">
+
+<h2 class="fw-bold mb-4 ">شركاؤنا في بناء الثقة والنجاح</h2>
+
+    <div class="partners-grid">
+      <div class="partner-logo" *ngFor="let partner of partners">
+        <img [src]="partner.logo_url" [alt]="partner.name">
+      </div>
+    </div>
+
+  </div>
+</section>
+   <section class="news-section py-5">
+  <div class="container text-center">
+
+    <div class="header mb-5">
+      <h2 class="fw-bold mb-0" style="color: #0d3b66; font-size: 2rem;">
+          أخبارنا <span class="text-primary"></span>
+        </h2>
+      <p class="text-muted"></p>
+      <a href="#" class="btn btn-outline-primary rounded-pill px-4 mt-3"></a>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 text-muted">جاري تحميل الأخبار...</p>
+    </div>
+
+    <!-- الأخبار -->
+    <div class="news-grid" *ngIf="!isLoading">
+      <article class="news-card" *ngFor="let news of latestNews">
+
+        <div class="image-container position-relative overflow-hidden">
+          <img [src]="news.image_url" [alt]="news.title" class="news-image">
+          <span class="badge bg-primary position-absolute top-0 end-0 m-3">جديد</span>
+        </div>
+
+        <div class="news-content p-4">
+          <div class="date-container d-flex align-items-center mb-2 text-muted small">
+            <i class="bi bi-calendar3 me-2"></i>
+            {{ news.publish_date }}
+          </div>
+
+          <h2 class="news-title fw-bold mb-3">{{ news.title }}</h2>
+          <p class="news-description text-secondary mb-4">
+            {{ news.description | slice:0:120 }}...
+          </p>
+
+          <a href="#" class="read-more text-primary text-decoration-none fw-bold stretched-link">
+            عرض الخبر
+            <svg class="arrow-icon ms-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15,18 9,12 15,6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+      </article>
+    </div>
+
+    <div *ngIf="!isLoading && latestNews.length === 0" class="text-center py-5">
+      <p class="text-muted">لا توجد أخبار منشورة حالياً.</p>
+    </div>
+
+  </div>
+</section>

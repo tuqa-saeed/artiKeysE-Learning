@@ -1,0 +1,20 @@
+<div class="modal-backdrop" *ngIf="isOpen">
+  <div class="modal">
+    <h3>{{ major ? 'Edit Major' : 'Add Major' }}</h3>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>Major Name</label>
+      <input type="text" formControlName="name">
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="is_active">
+        Active
+      </label>
+
+      <div class="actions">
+        <button type="button" (click)="onClose()">Cancel</button>
+        <button type="submit" [disabled]="form.invalid">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

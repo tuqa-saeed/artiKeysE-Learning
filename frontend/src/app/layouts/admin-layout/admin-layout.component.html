@@ -1,0 +1,32 @@
+<div class="dashboard-wrapper">
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>Admin Panel</h2>
+    </div>
+    <nav class="menu">
+      <a routerLink="/admin/students" routerLinkActive="active">Students</a>
+      <a routerLink="/admin/academic-levels" routerLinkActive="active">Academic Levels</a>
+      <a routerLink="/admin/majors" routerLinkActive="active">Majors</a>
+      <a routerLink="/admin/news" routerLinkActive="active">News</a>
+      <a routerLink="/admin/testimonials" routerLinkActive="active">Testimonials</a>
+      <a routerLink="/admin/career-submissions" routerLinkActive="active">Career Submissions</a>
+      <a routerLink="/admin/custom-jobs" routerLinkActive="active">Custom Jobs</a>
+
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="navbar">
+      <div class="user-info">
+        <span>Welcome, <strong>Admin</strong></span>
+      </div>
+      <div class="actions">
+        <button (click)="logout()" class="logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <section class="content-body">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

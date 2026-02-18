@@ -1,0 +1,90 @@
+<nav class="custom-navbar">
+  <div class="nav-container">
+    <div class="logo">TEST LOGO</div>
+    
+    <ul class="nav-links">
+      <li><a href="http://localhost:4200/home" class="active">الرئيسية</a></li>
+      <li><a href="http://localhost:4200/home">المواد</a></li>
+      <li><a href="http://localhost:4200/home">المعلمون</a></li>
+      <li><a href="http://localhost:4200/home">من نحن</a></li>
+      <li><a href="http://localhost:4200/contact">تواصل معنا</a></li>
+    </ul>
+
+    <div class="nav-auth">
+      <a href="#" class="btn-register">سجل الآن</a>
+      <a href="#" class="link-login">دخول</a>
+      <span class="lang-switch">English</span>
+    </div>
+  </div>
+</nav>
+
+
+<main class="min-vh-100">
+  <router-outlet></router-outlet> 
+</main>
+
+<footer class="custom-footer">
+  <div class="footer-container">
+    
+    <div class="footer-row">
+      
+      <div class="footer-col col-social">
+        <h5 class="footer-heading">تابعنا علي التواصل الاجتماعي</h5>
+        <div class="social-icons">
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+         <a href="https://www.facebook.com/yourpage" target="_blank" rel="noopener">
+            <i class="bi bi-facebook"></i>
+          </a>
+
+          <a href="https://www.instagram.com/yourprofile" target="_blank" rel="noopener">
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a href="https://www.youtube.com/channel/yourchannel" target="_blank" rel="noopener">
+            <i class="bi bi-youtube"></i>
+          </a>
+        </div>
+        <div class="payment-box">
+          <img src="assets/VISA.png" alt="Visa Mastercard">
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5 class="footer-heading">الدعم</h5>
+        <ul class="footer-links">
+          <li><a href="#">تواصل معنا</a></li>
+          <li><a href="#">كيفية استخدام المنصة</a></li>
+          <li><a href="#">سياسة الالغاء و الاسترجاع</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5 class="footer-heading">الروابط</h5>
+        <ul class="footer-links">
+          <li><a href="#">المواد</a></li>
+          <li><a href="#">المعلمون</a></li>
+          <li><a href="#">من نحن</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col col-info">
+        <h2 class="footer-logo">TEST LOGO</h2>
+        <p class="footer-description">
+          منصة تعليمية تفاعلية متطورة توفر أحدث الوسائل التكنولوجية لتسهيل التعلم وتحقيق تفوق ابنائكم ببراعة
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="bottom-flex">
+            <p class="copyright">جميع الحقوق الطبع والنشر محفوظة 2026 ©</p>
+            <div class="bottom-links">
+                <a href="#">الأحكام وشروط الاستخدام</a>
+                <span class="sep">|</span>
+                <a href="#">سياسة الخصوصية</a>
+            </div>
+        </div>
+    </div>
+  </div>
+</footer>

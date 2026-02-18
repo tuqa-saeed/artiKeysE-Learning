@@ -1,0 +1,59 @@
+<div class="table-responsive">
+  <table class="custom-table">
+    <thead>
+      <tr>
+<th *ngFor="let col of columns"
+    [ngClass]="{ 'cv-column': col.type === 'action_buttons' }">
+  {{ col.label }}
+</th>        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="isLoading">
+        <td [attr.colspan]="columns.length + 1">Loading...</td>
+      </tr>
+      
+      <tr *ngFor="let item of data">
+       
+<td *ngFor="let col of columns"
+    [ngClass]="{ 'cv-column': col.type === 'action_buttons' }">
+          <ng-container *ngIf="col.type === 'image'; else checkActionTpl">
+            <img [src]="resolveFieldData(item, col.key)" class="table-img" alt="">
+          </ng-container>
+
+          <ng-template #checkActionTpl>
+            <ng-container *ngIf="col.type === 'action_buttons'; else textTpl">
+              <div class="cv-actions">
+                <a [href]="item[col.key]" 
+                  target="_blank"
+                  class="cv-btn cv-view"
+                  title="View CV">
+                  <i class="bi bi-eye"></i> View
+                </a>
+
+               <!--  <a [href]="item[col.key]" 
+                  download
+                  class="cv-btn cv-download"
+                  title="Download CV">
+                  <i class="bi bi-download"></i> Download
+                </a> -->
+              </div>
+            </ng-container>
+          </ng-template>
+
+          <ng-template #textTpl>
+            {{ resolveFieldData(item, col.key) }}
+          </ng-template>
+
+        </td>
+        
+        <td>
+          <button class="btn-edit" (click)="edit.emit(item)">Edit</button>
+          
+          <button class="btn-delete" (click)="delete.emit(item.id)">Delete</button>
+        </td>
+        
+      </tr>
+    </tbody>
+  </table>
+</div>

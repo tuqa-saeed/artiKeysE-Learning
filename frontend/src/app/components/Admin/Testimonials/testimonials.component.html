@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h3>Client Testimonials</h3>
+    <button class="btn btn-primary" (click)="openModal()">Add Testimonial</button>
+  </div>
+
+  <app-generic-table
+    [columns]="columns"
+    [data]="dataList"
+    [isLoading]="isLoading"
+    (edit)="openModal($event)"
+    (delete)="onDelete($event)">
+  </app-generic-table>
+
+  <app-generic-modal
+    *ngIf="isModalOpen"
+    [title]="isEditMode ? 'Edit Testimonial' : 'Add Testimonial'"
+    [form]="testimonialForm"
+    [isLoading]="isLoading"
+    (submitForm)="handleSave($event)"
+    (closeModal)="closeModal()">
+    
+    <div [formGroup]="testimonialForm">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Client Name</label>
+          <input type="text" formControlName="name" class="form-control" placeholder="e.g. John Doe">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Subject</label>
+          <input type="text" formControlName="subject" class="form-control" placeholder="e.g. Excellent Service">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Message</label>
+        <textarea formControlName="message" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Grade/Class</label>
+          <input type="text" formControlName="grade" class="form-control">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Term</label>
+          <input type="text" formControlName="term" class="form-control">
+        </div>
+      </div>
+<div class="mb-3">
+  <label class="form-label">Avatar Image</label>
+  <input type="file" (change)="onFileSelected($event)" class="form-control">
+  
+  <div *ngIf="isEditMode && dataList" class="mt-2">
+    <p class="small text-muted">Current Image:</p>
+    <img [src]="testimonialForm.get('image_url')?.value" 
+         class="img-thumbnail" 
+         style="height: 80px; width: 80px; object-fit: cover;">
+  </div>
+</div>
+      <div class="form-check mb-3">
+        <input type="checkbox" formControlName="is_active" class="form-check-input" id="statusCheck">
+        <label class="form-check-label" for="statusCheck">Show on Website</label>
+      </div>
+    </div>
+  </app-generic-modal>
+</div>
